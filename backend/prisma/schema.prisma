@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AnswerType{
+  boolean
+  shortText
+  checkbox
+}
+
+
+model Quiz {
+  id Int @id @default(autoincrement())
+  title String
+  questions Question[]
+}
+
+model Question {
+  id Int @id @default(autoincrement())
+  quizId Int 
+  order Int
+  question String 
+  answerType AnswerType
+  correctText String? 
+
+  options Option[]
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade) 
+
+  @@index([quizId])
+  @@unique([quizId, order])
+}
+
+model Option {
+  id Int @id @default(autoincrement())
+  questionId Int
+  text String
+  order Int
+  isCorrect Boolean @default(false)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@unique([questionId, order])
+}

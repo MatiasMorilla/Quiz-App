@@ -1,0 +1,35 @@
+# Dependencias
+node_modules/
+
+# Compilados
+dist/
+build/
+.next/
+*.tsbuildinfo
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Cliente generado por Prisma (lo regenera "prisma generate")
+src/generated/
+
+# Cobertura de tests
+coverage/
+
+# Skills de Prisma para asistentes de IA: son 228 archivos de
+# documentacion de terceros, triplicados en .agents/.claude/.windsurf,
+# y los vuelve a bajar la CLI de Prisma cuando hacen falta.
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
