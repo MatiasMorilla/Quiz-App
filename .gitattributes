@@ -1,0 +1,3 @@
+# Los finales de línea los define el repositorio, no la config de cada máquina.
+# Git guarda siempre LF y los deja en LF también en el working copy, en cualquier sistema.
+* text=auto eol=lf

@@ -1,21 +1,23 @@
 # Quiz Builder
 
-Aplicación para crear y consultar quizzes. El backend expone una API REST con NestJS y Prisma sobre PostgreSQL; el frontend es una app de Next.js con el App Router.
+*Leer en [español](README.es.md).*
 
-Las preguntas pueden ser de tres tipos: verdadero o falso, opción múltiple (con varias respuestas correctas) y respuesta corta. La pantalla de detalle es solo de lectura: muestra la estructura del quiz, no sirve para responderlo.
+An app for creating and browsing quizzes. The backend is a REST API built with NestJS and Prisma on PostgreSQL; the frontend is a Next.js app using the App Router.
 
-## Requisitos
+Questions come in three types: true or false, multiple choice (which can have several correct answers) and short text. The detail screen is read-only: it shows how a quiz is put together, it is not for answering it.
 
-- Node.js 20 o superior
-- Una base PostgreSQL
+## Requirements
 
-## Puesta en marcha
+- Node.js 20 or newer
+- A PostgreSQL database
 
-Son dos aplicaciones separadas, cada una con su `package.json`. Hay que levantar las dos.
+## Getting started
 
-### 1. Base de datos
+These are two separate applications, each with its own `package.json`. Both need to be running.
 
-Si no tenés una base a mano, este comando te crea una hosteada gratis y te devuelve la cadena de conexión:
+### 1. Database
+
+If you do not have a database handy, this creates a free hosted one and prints the connection string:
 
 ```bash
 npx create-db
@@ -29,18 +31,18 @@ npm install
 cp .env.example .env
 ```
 
-Abrí el `.env` y pegá tu cadena de conexión en `DATABASE_URL`. Después, creá las tablas y levantá el servidor:
+Open `.env` and paste your connection string into `DATABASE_URL`. Then create the tables and start the server:
 
 ```bash
 npx prisma migrate dev
 npm run start:dev
 ```
 
-Queda escuchando en `http://localhost:3000`.
+It listens on `http://localhost:3000`.
 
 ### 3. Frontend
 
-En otra terminal:
+In a second terminal:
 
 ```bash
 cd frontend
@@ -49,36 +51,36 @@ cp .env.example .env
 npm run dev
 ```
 
-Queda en `http://localhost:3001`.
+It runs on `http://localhost:3001`.
 
-El puerto no es casual: el backend ya ocupa el 3000, así que el script `dev` arranca Next con `-p 3001`. Ese mismo valor está en el `enableCors` del backend (`backend/src/main.ts`), así que si cambiás uno, cambiá el otro o el navegador va a bloquear los pedidos.
+The port is not arbitrary: the backend already uses 3000, so the `dev` script starts Next with `-p 3001`. That same value is in the backend's `enableCors` call (`backend/src/main.ts`), so if you change one, change the other or the browser will block the requests.
 
-## Cómo crear un quiz
+## Creating a quiz
 
-Entrá a `http://localhost:3001`, que te redirige al listado, y tocá **Crear quiz**. Poné un título, agregá preguntas con el botón de abajo y elegí el tipo de cada una.
+Open `http://localhost:3001`, which redirects to the list, and click **Crear quiz**. Give it a title, add questions with the button at the bottom and pick a type for each one.
 
-El formulario valida con Zod antes de mandar nada, con las reglas de cada tipo:
+The form validates with Zod before sending anything, with one set of rules per type:
 
-| Tipo | Opciones | Respuesta escrita |
+| Type | Options | Written answer |
 |---|---|---|
-| Verdadero o falso | exactamente 2, una sola correcta | no lleva |
-| Opción múltiple | 2 o más, al menos una correcta | no lleva |
-| Respuesta corta | ninguna | obligatoria |
+| True or false | exactly 2, one correct | not allowed |
+| Multiple choice | 2 or more, at least one correct | not allowed |
+| Short text | none | required |
 
-También se puede crear uno directo contra la API:
+You can also create one straight against the API:
 
 ```bash
 curl -X POST http://localhost:3000/quizzes \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "Capitales",
+    "title": "Capitals",
     "questions": [
       {
-        "question": "La capital de Perú es Lima",
+        "question": "The capital of Peru is Lima",
         "answerType": "boolean",
         "options": [
-          { "text": "Verdadero", "isCorrect": true },
-          { "text": "Falso", "isCorrect": false }
+          { "text": "True", "isCorrect": true },
+          { "text": "False", "isCorrect": false }
         ]
       }
     ]
@@ -87,59 +89,59 @@ curl -X POST http://localhost:3000/quizzes \
 
 ## API
 
-| Método | Ruta | Qué hace |
+| Method | Route | What it does |
 |---|---|---|
-| GET | `/quizzes` | Lista los quizzes con la cantidad de preguntas de cada uno |
-| GET | `/quizzes/:id` | Devuelve un quiz con sus preguntas y opciones |
-| POST | `/quizzes` | Crea un quiz completo |
-| DELETE | `/quizzes/:id` | Borra un quiz y, en cascada, sus preguntas y opciones |
+| GET | `/quizzes` | Lists quizzes with the number of questions in each |
+| GET | `/quizzes/:id` | Returns one quiz with its questions and options |
+| POST | `/quizzes` | Creates a full quiz |
+| DELETE | `/quizzes/:id` | Deletes a quiz and, by cascade, its questions and options |
 
-La validación de entrada es un `ValidationPipe` global con `whitelist` y `forbidNonWhitelisted`, así que cualquier campo que no esté en el DTO hace fallar el pedido con un 400.
+Input validation is a global `ValidationPipe` with `whitelist` and `forbidNonWhitelisted`, so any field that is not in the DTO fails the request with a 400.
 
 ## Scripts
 
 ### Backend
 
 ```bash
-npm run start:dev     # servidor con watch
+npm run start:dev     # server with watch mode
 npm run lint          # oxlint
 npm run format        # prettier --write
-npm run test          # tests unitarios con vitest
-npm run test:e2e      # tests end to end
+npm run test          # unit tests with vitest
+npm run test:e2e      # end to end tests
 ```
 
 ### Frontend
 
 ```bash
-npm run dev           # servidor de desarrollo en el 3001
-npm run build         # build de producción
+npm run dev           # dev server on port 3001
+npm run build         # production build
 npm run lint          # eslint
 npm run format        # prettier --write
-npm run format:check  # falla si hay algo sin formatear, para CI
+npm run format:check  # fails if anything is unformatted, for CI
 ```
 
-Una aclaración sobre el linter del backend: usa **oxlint**, no ESLint. No es una elección mía, es lo que trae el template de NestJS 12 por defecto. Hace el mismo trabajo y es bastante más rápido. Prettier sí es el mismo en las dos apps, con la misma configuración (`singleQuote` y `trailingComma: "all"`).
+One note about the backend linter: it uses **oxlint**, not ESLint. That is not a choice of mine, it is what the NestJS 12 template ships with by default. It does the same job and is considerably faster. Prettier is the same in both apps, with the same configuration (`singleQuote` and `trailingComma: "all"`).
 
-## Estructura
+## Layout
 
 ```
 backend/
-  prisma/schema.prisma        modelos Quiz, Question y Option
-  src/quizzes/                controller, service y DTOs
-  src/main.ts                 ValidationPipe global y CORS
+  prisma/schema.prisma        Quiz, Question and Option models
+  src/quizzes/                controller, service and DTOs
+  src/main.ts                 global ValidationPipe and CORS
 frontend/
-  src/app/                    rutas del App Router
-  src/components/             componentes de cliente
-  src/services/quizzes.ts     llamadas a la API
-  src/types/quiz.ts           tipos del backend y schemas de Zod
+  src/app/                    App Router routes
+  src/components/             client components
+  src/services/quizzes.ts     API calls
+  src/types/quiz.ts           backend types and Zod schemas
 ```
 
-## Decisiones que vale la pena mencionar
+## Decisions worth mentioning
 
-**El listado y el detalle se renderizan en el servidor.** Son Server Components que llaman a la API directo, sin `useEffect` ni estado de carga. El `loading.tsx` de cada ruta se encarga del esqueleto mientras llegan los datos.
+**The list and the detail screens render on the server.** They are Server Components calling the API directly, with no `useEffect` and no loading state. Each route's `loading.tsx` handles the skeleton while the data arrives.
 
-**El formulario de creación usa React Hook Form con inputs no controlados.** Un quiz con varias preguntas, cada una con sus opciones, es un formulario anidado y dinámico; con un estado por input cada tecla volvería a renderizar todo el árbol.
+**The create form uses React Hook Form with uncontrolled inputs.** A quiz with several questions, each with its own options, is a nested dynamic form; with one piece of state per input, every keystroke would re-render the whole tree.
 
-**La validación está escrita una sola vez por lado.** En el frontend, un schema de Zod del que se deriva el tipo de TypeScript con `z.infer`, así no hay un tipo y una validación que puedan quedar desincronizados. En el backend, los decoradores de `class-validator` sobre el DTO.
+**Validation is written once per side.** On the frontend, a Zod schema that the TypeScript type is derived from with `z.infer`, so a type and a validation rule cannot drift apart. On the backend, `class-validator` decorators on the DTO.
 
-**Un quiz que no existe no es un error.** `getQuiz` devuelve `null` cuando la API responde 404, y la pantalla llama a `notFound()`. Cualquier otra falla sí se lanza y la atrapa el `error.tsx`, que muestra una pantalla genérica: en producción Next borra el mensaje del error y deja solo un `digest`, así que la pantalla no depende de ese texto.
+**A quiz that does not exist is not an error.** `getQuiz` returns `null` when the API answers 404, and the screen calls `notFound()`. Any other failure is thrown and caught by `error.tsx`, which shows a generic screen: in production Next strips the error message and leaves only a `digest`, so the screen does not depend on that text.
