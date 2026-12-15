@@ -1,39 +1,55 @@
 'use client';
 
-import { FieldError } from "@/components/FieldError";
-import { QuestionField } from "@/components/QuestionField";
-import { createQuiz } from "@/services/quizzes";
-import { CreateQuizInput, createQuizSchema } from "@/types/quiz";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useFieldArray, useForm } from "react-hook-form";
+import { FieldError } from '@/components/FieldError';
+import { QuestionField } from '@/components/QuestionField';
+import { createQuiz } from '@/services/quizzes';
+import { CreateQuizInput, createQuizSchema } from '@/types/quiz';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
+import { useFieldArray, useForm } from 'react-hook-form';
 
 export default function CreatePage() {
-  const {register, handleSubmit, control, formState, setValue, setError, reset} = useForm<CreateQuizInput>({
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState,
+    setValue,
+    setError,
+    reset,
+  } = useForm<CreateQuizInput>({
     resolver: zodResolver(createQuizSchema),
-    defaultValues: {title: '', questions: []}
+    defaultValues: { title: '', questions: [] },
   });
 
-  const {fields, append, remove} = useFieldArray({control, name: 'questions'});
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'questions',
+  });
 
   const router = useRouter();
 
-  const onSubmit = handleSubmit( async (data: CreateQuizInput) => {
+  const onSubmit = handleSubmit(async (data: CreateQuizInput) => {
     console.log(data);
     try {
       await createQuiz(data);
       reset();
       router.push('/quizzes');
     } catch (error) {
-      if(error instanceof Error) {
-        setError('root', {message: error.message});
+      if (error instanceof Error) {
+        setError('root', { message: error.message });
       }
     }
   });
 
   const addQuestionHandler = () => {
-    append({question: '', answerType: 'boolean', correctText: null, options: []})
-  }
+    append({
+      question: '',
+      answerType: 'boolean',
+      correctText: null,
+      options: [],
+    });
+  };
 
   return (
     <>
@@ -55,7 +71,10 @@ export default function CreatePage() {
             className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900 dark:border-neutral-700 dark:focus:border-neutral-300"
             {...register('title')}
           />
-          <FieldError id='title-error' message={formState.errors.title?.message}/>
+          <FieldError
+            id="title-error"
+            message={formState.errors.title?.message}
+          />
         </div>
 
         <div className="flex flex-col gap-4">
@@ -64,7 +83,7 @@ export default function CreatePage() {
               Preguntas
             </h2>
             <span className="text-xs text-neutral-500">
-              {fields.length} {fields.length === 1 ? "pregunta" : "preguntas"}
+              {fields.length} {fields.length === 1 ? 'pregunta' : 'preguntas'}
             </span>
           </div>
 
@@ -74,13 +93,15 @@ export default function CreatePage() {
             </p>
           )}
 
-          <FieldError id='questions-error' message={formState.errors.questions?.message}/>
+          <FieldError
+            id="questions-error"
+            message={formState.errors.questions?.message}
+          />
 
-          {
-            fields.map((f, index) => {
-              const questionErrorId = `question-${f.id}-error`;
+          {fields.map((f, index) => {
+            const questionErrorId = `question-${f.id}-error`;
 
-              return (
+            return (
               <div
                 key={f.id}
                 className="flex flex-col gap-3 rounded-xl border border-neutral-200 p-5 dark:border-neutral-800"
@@ -106,13 +127,22 @@ export default function CreatePage() {
                   className="w-full rounded-lg border border-neutral-300 bg-transparent px-3 py-2 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900 dark:border-neutral-700 dark:focus:border-neutral-300"
                   {...register(`questions.${index}.question`)}
                 />
-                <FieldError id={questionErrorId} message={formState.errors.questions?.[index]?.question?.message}/>
+                <FieldError
+                  id={questionErrorId}
+                  message={
+                    formState.errors.questions?.[index]?.question?.message
+                  }
+                />
 
-                <QuestionField control={control} index={index} register={register} setValue={setValue}/>
+                <QuestionField
+                  control={control}
+                  index={index}
+                  register={register}
+                  setValue={setValue}
+                />
               </div>
-              );
-            })
-          }
+            );
+          })}
 
           <button
             type="button"
@@ -124,7 +154,10 @@ export default function CreatePage() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-neutral-200 pt-6 dark:border-neutral-800">
-          <FieldError id={'form-error'} message={formState.errors.root?.message}/>
+          <FieldError
+            id={'form-error'}
+            message={formState.errors.root?.message}
+          />
 
           <div className="flex justify-end">
             <button
@@ -132,7 +165,7 @@ export default function CreatePage() {
               className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
               disabled={formState.isSubmitting}
             >
-              {!formState.isSubmitting ? 'Crear': 'Creando'}
+              {!formState.isSubmitting ? 'Crear' : 'Creando'}
             </button>
           </div>
         </div>

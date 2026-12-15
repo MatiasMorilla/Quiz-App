@@ -1,10 +1,10 @@
 'use client';
 
-import Link from "next/link";
-import type { QuizListItem } from "@/types/quiz";
-import { deleteQuiz } from "@/services/quizzes";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import Link from 'next/link';
+import type { QuizListItem } from '@/types/quiz';
+import { deleteQuiz } from '@/services/quizzes';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 type QuizCardProps = {
   quiz: QuizListItem;
@@ -29,22 +29,17 @@ export function QuizCard({ quiz }: QuizCardProps) {
     } finally {
       setEliminando(false);
     }
-  }
+  };
 
   return (
-    <div
-      className="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
-    >
-      {
-        error && <p>{error}</p>
-      }
+    <div className="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
+      {error && <p>{error}</p>}
       <div className="min-w-0">
         <h2 className="truncate font-medium">{quiz.title}</h2>
         <p className="mt-0.5 text-sm text-neutral-500">
-          {cantidad} {cantidad === 1 ? "pregunta" : "preguntas"}
+          {cantidad} {cantidad === 1 ? 'pregunta' : 'preguntas'}
         </p>
       </div>
-
 
       <div className="flex items-center justify-between gap-6">
         <button onClick={handleOnClickButton} disabled={eliminando}>

@@ -1,16 +1,6 @@
 'use client';
 
-// Borde de error del App Router. Atrapa lo que lance cualquier página que
-// cuelgue de app/, incluido lo que pase en el servidor.
-//
-// Tiene que ser Client Component: recibe `reset`, que se ejecuta en el navegador.
-//
-// Ojo con `error.message`: en producción Next lo reemplaza por un texto
-// genérico y te deja solo el `digest`, que es el hash con el que encontrás
-// el error real en los logs del servidor. Por eso el texto de esta pantalla
-// es fijo y no sale del error.
-
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 type ErrorProps = {
   error: Error & { digest?: string };

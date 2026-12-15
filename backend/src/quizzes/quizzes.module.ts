@@ -6,6 +6,6 @@ import { PrismaService } from '../prisma/prisma.service.js';
 @Module({
   controllers: [QuizzesController],
   providers: [QuizzesService, PrismaService],
-  imports: []
+  imports: [],
 })
 export class QuizzesModule {}

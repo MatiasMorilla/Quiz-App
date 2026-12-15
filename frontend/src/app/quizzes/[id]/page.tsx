@@ -1,24 +1,24 @@
-import { getQuiz } from "@/services/quizzes";
-import type { AnswerType } from "@/types/quiz";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { getQuiz } from '@/services/quizzes';
+import type { AnswerType } from '@/types/quiz';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 type PageProps = {
   params: Promise<{ id: string }>;
 };
 
 const tipoLabel: Record<AnswerType, string> = {
-  boolean: "Verdadero o falso",
-  shortText: "Respuesta corta",
-  checkbox: "Opción múltiple",
+  boolean: 'Verdadero o falso',
+  shortText: 'Respuesta corta',
+  checkbox: 'Opción múltiple',
 };
 
 export default async function QuizPage({ params }: PageProps) {
-  const {id} = await params;
-  
+  const { id } = await params;
+
   if (!Number.isInteger(id)) notFound();
   const quiz = await getQuiz(Number(id));
-  if(!quiz) notFound();
+  if (!quiz) notFound();
 
   const cantidad = quiz.questions.length;
 
@@ -35,7 +35,7 @@ export default async function QuizPage({ params }: PageProps) {
       <header className="mb-10 mt-6">
         <h1 className="text-3xl font-semibold tracking-tight">{quiz.title}</h1>
         <p className="mt-1 text-sm text-neutral-500">
-          {cantidad} {cantidad === 1 ? "pregunta" : "preguntas"}
+          {cantidad} {cantidad === 1 ? 'pregunta' : 'preguntas'}
         </p>
       </header>
 
@@ -56,7 +56,7 @@ export default async function QuizPage({ params }: PageProps) {
 
             <p className="mt-3 font-medium">{q.question}</p>
 
-            {q.answerType === "shortText" ? (
+            {q.answerType === 'shortText' ? (
               <div className="mt-4 rounded-lg bg-neutral-50 px-4 py-3 dark:bg-neutral-900/50">
                 <span className="text-xs font-medium uppercase tracking-wide text-neutral-400">
                   Respuesta
@@ -74,21 +74,23 @@ export default async function QuizPage({ params }: PageProps) {
                       aria-hidden
                       className={
                         o.isCorrect
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : "text-neutral-300 dark:text-neutral-600"
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-neutral-300 dark:text-neutral-600'
                       }
                     >
-                      {o.isCorrect ? "\u2713" : "\u25cb"}
+                      {o.isCorrect ? '\u2713' : '\u25cb'}
                     </span>
                     <span
                       className={
                         o.isCorrect
-                          ? "font-medium text-emerald-700 dark:text-emerald-400"
-                          : "text-neutral-600 dark:text-neutral-400"
+                          ? 'font-medium text-emerald-700 dark:text-emerald-400'
+                          : 'text-neutral-600 dark:text-neutral-400'
                       }
                     >
                       {o.text}
-                      {o.isCorrect && <span className="sr-only"> (correcta)</span>}
+                      {o.isCorrect && (
+                        <span className="sr-only"> (correcta)</span>
+                      )}
                     </span>
                   </li>
                 ))}

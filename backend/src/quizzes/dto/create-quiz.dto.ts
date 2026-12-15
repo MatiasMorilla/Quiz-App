@@ -1,43 +1,47 @@
-import { ArrayMinSize, IsArray, IsBoolean, IsEnum, IsOptional, IsString, ValidateNested } from 'class-validator';
+import {
+  ArrayMinSize,
+  IsArray,
+  IsBoolean,
+  IsEnum,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from 'class-validator';
 import { AnswerType } from '../../generated/prisma/enums.js';
 import { Type } from 'class-transformer';
 
-
-
 class OptionDto {
-    @IsString()
-    text: string;
+  @IsString()
+  text: string;
 
-    @IsBoolean()
-    isCorrect: boolean;
+  @IsBoolean()
+  isCorrect: boolean;
 }
-
 
 class QuestionDto {
-    @IsString()
-    question: string;
+  @IsString()
+  question: string;
 
-    @IsEnum(AnswerType)
-    answerType: AnswerType;
+  @IsEnum(AnswerType)
+  answerType: AnswerType;
 
-    @IsOptional()
-    @IsString()
-    correctText?: string | null;
+  @IsOptional()
+  @IsString()
+  correctText?: string | null;
 
-    @IsArray()
-    @ValidateNested({each: true})
-    @Type(() => OptionDto)
-    options : OptionDto[]
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => OptionDto)
+  options: OptionDto[];
 }
 
-
 export class CreateQuizDto {
-    @IsString()
-    title: string;
+  @IsString()
+  title: string;
 
-    @IsArray()
-    @ArrayMinSize(1)
-    @ValidateNested({each: true})
-    @Type(() => QuestionDto)
-    questions: QuestionDto[];
+  @IsArray()
+  @ArrayMinSize(1)
+  @ValidateNested({ each: true })
+  @Type(() => QuestionDto)
+  questions: QuestionDto[];
 }

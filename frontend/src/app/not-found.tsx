@@ -1,7 +1,4 @@
-// Pantalla que Next dibuja cuando una página llama a notFound().
-// No es Client Component: no necesita interactividad.
-
-import Link from "next/link";
+import Link from 'next/link';
 
 export default function NotFound() {
   return (
