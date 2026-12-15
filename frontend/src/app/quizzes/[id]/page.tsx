@@ -16,8 +16,10 @@ const tipoLabel: Record<AnswerType, string> = {
 export default async function QuizPage({ params }: PageProps) {
   const { id } = await params;
 
-  if (!Number.isInteger(id)) notFound();
-  const quiz = await getQuiz(Number(id));
+  const quizId = Number(id);
+
+  if (!Number.isInteger(quizId)) notFound();
+  const quiz = await getQuiz(quizId);
   if (!quiz) notFound();
 
   const cantidad = quiz.questions.length;

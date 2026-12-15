@@ -32,27 +32,44 @@ export function QuizCard({ quiz }: QuizCardProps) {
   };
 
   return (
-    <div className="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
-      {error && <p>{error}</p>}
-      <div className="min-w-0">
-        <h2 className="truncate font-medium">{quiz.title}</h2>
-        <p className="mt-0.5 text-sm text-neutral-500">
-          {cantidad} {cantidad === 1 ? 'pregunta' : 'preguntas'}
-        </p>
+    <div className="group rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="min-w-0">
+          <h2 className="truncate font-medium">
+            <Link
+              href={`/quizzes/${quiz.id}`}
+              className="transition-colors hover:text-neutral-500 dark:hover:text-neutral-400"
+            >
+              {quiz.title}
+            </Link>
+          </h2>
+          <p className="mt-0.5 text-sm text-neutral-500">
+            {cantidad} {cantidad === 1 ? 'pregunta' : 'preguntas'}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-6">
+          <button
+            onClick={handleOnClickButton}
+            disabled={eliminando}
+            className="text-sm text-neutral-500 transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:text-red-400"
+          >
+            {eliminando ? 'Eliminando' : 'Eliminar'}
+          </button>
+          <span
+            aria-hidden
+            className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5"
+          >
+            &rarr;
+          </span>
+        </div>
       </div>
 
-      <div className="flex items-center justify-between gap-6">
-        <button onClick={handleOnClickButton} disabled={eliminando}>
-          Eliminar
-        </button>
-        <Link
-          href={`/quizzes/${quiz.id}`}
-          aria-hidden
-          className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5"
-        >
-          &rarr;
-        </Link>
-      </div>
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
