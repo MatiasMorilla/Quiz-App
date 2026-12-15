@@ -1,12 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { QuizzesService } from './quizzes.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { CreateQuizDto } from './dto/create-quiz.dto.js';
 import { AnswerType } from '../generated/prisma/enums.js';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { exec } from 'child_process';
-import { error } from 'console';
-import e from 'express';
 import { Prisma } from '../generated/prisma/client.js';
 
 describe('QuizzesService', () => {
@@ -408,7 +404,7 @@ describe('QuizzesService', () => {
       });
     });
 
-    it('throws NotFoundException when Prisma reports P2025', () => {
+    it('throws NotFoundException when Prisma reports P2025', async () => {
       let id = 400000;
 
       const prismaNotFoundError = new Prisma.PrismaClientKnownRequestError(
@@ -421,7 +417,9 @@ describe('QuizzesService', () => {
 
       prismaMock.quiz.findUniqueOrThrow.mockRejectedValue(prismaNotFoundError);
 
-      expect(() => service.findOne(id)).rejects.toThrow(NotFoundException);
+      await expect(() => service.findOne(id)).rejects.toThrow(
+        NotFoundException,
+      );
       expect(prismaMock.quiz.findUniqueOrThrow).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: id },
@@ -429,14 +427,14 @@ describe('QuizzesService', () => {
       );
     });
 
-    it('rethrows any other error', () => {
+    it('rethrows any other error', async () => {
       let id = 4;
 
       prismaMock.quiz.findUniqueOrThrow.mockRejectedValue(
         new Error('Otro error'),
       );
 
-      expect(() => service.findOne(id)).rejects.toThrow(
+      await expect(() => service.findOne(id)).rejects.toThrow(
         new Error('Otro error'),
       );
     });
@@ -465,7 +463,7 @@ describe('QuizzesService', () => {
       });
     });
 
-    it('throws NotFoundException when Prisma reports P2025', () => {
+    it('throws NotFoundException when Prisma reports P2025', async () => {
       let id = 400000;
 
       const prismaNotFoundError = new Prisma.PrismaClientKnownRequestError(
@@ -478,7 +476,7 @@ describe('QuizzesService', () => {
 
       prismaMock.quiz.delete.mockRejectedValue(prismaNotFoundError);
 
-      expect(() => service.remove(id)).rejects.toThrow(NotFoundException);
+      await expect(() => service.remove(id)).rejects.toThrow(NotFoundException);
       expect(prismaMock.quiz.delete).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: id },
@@ -486,12 +484,14 @@ describe('QuizzesService', () => {
       );
     });
 
-    it('rethrows any other error', () => {
+    it('rethrows any other error', async () => {
       let id = 4;
 
       prismaMock.quiz.delete.mockRejectedValue(new Error('Otro error'));
 
-      expect(() => service.remove(id)).rejects.toThrow(new Error('Otro error'));
+      await expect(() => service.remove(id)).rejects.toThrow(
+        new Error('Otro error'),
+      );
     });
   });
 

@@ -61,7 +61,9 @@ export class QuizzesService {
           }
           break;
         default: {
-          throw new BadRequestException(`Estado no soportado: ${q.answerType}`);
+          throw new BadRequestException(
+            `Estado no soportado: ${String(q.answerType)}`,
+          );
         }
       }
     });
