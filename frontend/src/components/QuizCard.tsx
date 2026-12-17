@@ -32,13 +32,13 @@ export function QuizCard({ quiz }: QuizCardProps) {
   };
 
   return (
-    <div className="group rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
+    <div className="group relative rounded-xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="min-w-0">
           <h2 className="truncate font-medium">
             <Link
               href={`/quizzes/${quiz.id}`}
-              className="transition-colors hover:text-neutral-500 dark:hover:text-neutral-400"
+              className="transition-colors after:absolute after:inset-0 hover:text-neutral-500 dark:hover:text-neutral-400"
             >
               {quiz.title}
             </Link>
@@ -52,7 +52,7 @@ export function QuizCard({ quiz }: QuizCardProps) {
           <button
             onClick={handleOnClickButton}
             disabled={eliminando}
-            className="text-sm text-neutral-500 transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:text-red-400"
+            className="relative z-10 text-sm text-neutral-500 transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:text-red-400"
           >
             {eliminando ? 'Eliminando' : 'Eliminar'}
           </button>
